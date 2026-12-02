@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.8] — 2026-12-02
+
+### Fixed
+- **Paths with spaces**: Added `sanitize_path_input()` in `src/ui/prompts.rs` to trim
+  whitespace and strip surrounding single/double quotes when users paste or drag-and-drop
+  file/directory paths with spaces into manual prompts (JTAG `.bit`, Flash `.bit`/`.bin`,
+  and Settings directories).
+- **Command display quoting**: Updated `run_visible` and `run_visible_in_dir` in
+  `src/executor.rs` to quote executables and arguments containing whitespace when printing
+  the executed command.
+
 ## [0.2.7] — 2026-11-16
 
 ### Added

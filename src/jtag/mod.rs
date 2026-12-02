@@ -2,7 +2,7 @@ use crate::config::AppConfig;
 use crate::detection::jtag::{self, find_djtgcfg};
 use crate::executor::run_visible;
 use crate::images::local::list_local_images;
-use crate::ui::prompts::{confirm, input, select_str};
+use crate::ui::prompts::{confirm, input, sanitize_path_input, select_str};
 use crate::ui::styles::{dim, err, info, ok, press_enter, print_section, step, warn};
 use console::style;
 use rust_i18n::t;
@@ -167,7 +167,7 @@ pub fn run_jtag_unbrick(config: &AppConfig) {
             if bits.is_empty() {
                 warn(&t!("jtag.no_bits_for_model"));
                 match input(&t!("jtag.enter_bit_path"), None) {
-                    Ok(p) => p,
+                    Ok(p) => sanitize_path_input(&p),
                     Err(_) => return,
                 }
             } else {

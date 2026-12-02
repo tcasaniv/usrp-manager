@@ -2,7 +2,7 @@ use crate::config::AppConfig;
 use crate::detection::network::ping;
 use crate::executor::run_visible;
 use crate::images::local::list_local_images;
-use crate::ui::prompts::{confirm, input, select_str};
+use crate::ui::prompts::{confirm, input, sanitize_path_input, select_str};
 use crate::ui::styles::{dim, err, info, ok, press_enter, print_section, step, warn};
 use console::style;
 use rust_i18n::t;
@@ -136,7 +136,7 @@ pub fn run_flash_network(config: &AppConfig) {
         dim(&format!("  {}", t!("flash.cache_hint")));
         println!();
         match input(&t!("flash.enter_image_path"), None) {
-            Ok(p) => p,
+            Ok(p) => sanitize_path_input(&p),
             Err(_) => return,
         }
     } else {
@@ -177,7 +177,7 @@ pub fn run_flash_network(config: &AppConfig) {
             return;
         } else if sel_idx == img_choices.len() - 2 {
             match input(&t!("flash.enter_image_path"), None) {
-                Ok(p) => p,
+                Ok(p) => sanitize_path_input(&p),
                 Err(_) => return,
             }
         } else {

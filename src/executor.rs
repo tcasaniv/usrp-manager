@@ -8,9 +8,26 @@ pub struct CmdResult {
     pub output: String,
 }
 
+fn quote_if_needed(s: &str) -> String {
+    if s.is_empty() || s.contains(char::is_whitespace) {
+        format!("\"{}\"", s)
+    } else {
+        s.to_string()
+    }
+}
+
+fn format_cmd_display(program: &str, args: &[&str]) -> String {
+    let mut parts = Vec::with_capacity(1 + args.len());
+    parts.push(quote_if_needed(program));
+    for a in args {
+        parts.push(quote_if_needed(a));
+    }
+    parts.join(" ")
+}
+
 /// Run a command in a specific working directory, print it and its output visibly.
 pub fn run_visible_in_dir(program: &str, args: &[&str], dir: &std::path::Path) -> CmdResult {
-    let cmd_display = format!("{} {}", program, args.join(" "));
+    let cmd_display = format_cmd_display(program, args);
     println!();
     println!("{} {}", style("●").yellow().bold(), style(&cmd_display).yellow());
 
@@ -77,7 +94,7 @@ pub fn run_visible_in_dir(program: &str, args: &[&str], dir: &std::path::Path) -
 /// Run a command, print it and its output visibly (like the reference screenshot).
 pub fn run_visible(program: &str, args: &[&str]) -> CmdResult {
     // Print command line in yellow
-    let cmd_display = format!("{} {}", program, args.join(" "));
+    let cmd_display = format_cmd_display(program, args);
     println!();
     println!("{} {}", style("●").yellow().bold(), style(&cmd_display).yellow());
 

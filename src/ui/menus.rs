@@ -9,7 +9,7 @@ use crate::images::{
     github::{self, Release},
     local,
 };
-use crate::ui::prompts::{confirm, fuzzy_select_str, input, select_str};
+use crate::ui::prompts::{confirm, fuzzy_select_str, input, sanitize_path_input, select_str};
 use crate::ui::styles::{
     dim, err, info, ok, press_enter, print_section, step, warn,
 };
@@ -702,7 +702,7 @@ pub fn settings_menu(config: &mut AppConfig) {
                 if let Ok(new_path) =
                     input(&t!("settings.images_dir"), Some(&config.images_cache_dir.display().to_string()))
                 {
-                    config.images_cache_dir = std::path::PathBuf::from(new_path);
+                    config.images_cache_dir = std::path::PathBuf::from(sanitize_path_input(&new_path));
                     config.ensure_dirs();
                     let _ = config.save();
                     ok(&t!("settings.saved"));
@@ -713,7 +713,7 @@ pub fn settings_menu(config: &mut AppConfig) {
                 if let Ok(new_path) =
                     input(&t!("settings.uhd_versions_dir"), Some(&config.uhd_versions_dir.display().to_string()))
                 {
-                    config.uhd_versions_dir = std::path::PathBuf::from(new_path);
+                    config.uhd_versions_dir = std::path::PathBuf::from(sanitize_path_input(&new_path));
                     config.ensure_dirs();
                     let _ = config.save();
                     ok(&t!("settings.saved"));

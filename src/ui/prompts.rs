@@ -69,3 +69,16 @@ pub fn input(prompt: &str, default: Option<&str>) -> Result<String> {
     };
     Ok(inp.interact_text()?)
 }
+
+/// Trim whitespace and strip surrounding single/double quotes from a pasted path.
+pub fn sanitize_path_input(raw: &str) -> String {
+    let trimmed = raw.trim();
+    if trimmed.len() >= 2
+        && ((trimmed.starts_with('"') && trimmed.ends_with('"'))
+            || (trimmed.starts_with('\'') && trimmed.ends_with('\'')))
+    {
+        trimmed[1..trimmed.len() - 1].trim().to_string()
+    } else {
+        trimmed.to_string()
+    }
+}
